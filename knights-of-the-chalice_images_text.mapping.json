@@ -1,0 +1,234 @@
+{
+  "schema": 2,
+  "csv_sha256": "d08574c8092bb715f415c05b5a0febccbfd1b3c70a46c343bbc21f5a50fe2947",
+  "records": 6,
+  "regions": [
+    {
+      "csv_row": 1,
+      "image_id": "1ebd70a8bb4227953d6cf8e2aa61422e1301c1d7d7da57c3f8b149f8707a509d",
+      "region_id": "confirmed-1ebd70a8bb422795-0",
+      "box": [
+        80.896,
+        4.608,
+        204.8,
+        43.264
+      ],
+      "sources": [
+        {
+          "path": "graphics-17.png",
+          "file_sha256": "d69c6b702c04e06afa1e8dfda17e4ed404c1c62c7803d8759d5d4f64e3f5bb62",
+          "image_id": "1ebd70a8bb4227953d6cf8e2aa61422e1301c1d7d7da57c3f8b149f8707a509d",
+          "width": 256,
+          "height": 256,
+          "provenance": {
+            "asset": "Graphics/17.dat",
+            "format": "BMP",
+            "size": [
+              256,
+              256
+            ],
+            "sha256": "944afac1e5b679815770c323432ceec9ee0c9e61fadd8045edf20a160e229712"
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "标题左侧贴图含首行 Knights 和次行 of the Chali。末尾 ce 位于相邻贴图。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\6412ebec005e80b4619f44ae6e2f11ac2e5d40f8803474e47efae80ed14b1967\\14.png",
+        "package_hash": "f085cdc729cc8f6b5958c1ee3f5de2f156359df9a1a338b034dce3bbbc0baee2"
+      }
+    },
+    {
+      "csv_row": 2,
+      "image_id": "1ebd70a8bb4227953d6cf8e2aa61422e1301c1d7d7da57c3f8b149f8707a509d",
+      "region_id": "confirmed-1ebd70a8bb422795-1",
+      "box": [
+        128.768,
+        39.168,
+        256.0,
+        72.448
+      ],
+      "sources": [
+        {
+          "path": "graphics-17.png",
+          "file_sha256": "d69c6b702c04e06afa1e8dfda17e4ed404c1c62c7803d8759d5d4f64e3f5bb62",
+          "image_id": "1ebd70a8bb4227953d6cf8e2aa61422e1301c1d7d7da57c3f8b149f8707a509d",
+          "width": 256,
+          "height": 256,
+          "provenance": {
+            "asset": "Graphics/17.dat",
+            "format": "BMP",
+            "size": [
+              256,
+              256
+            ],
+            "sha256": "944afac1e5b679815770c323432ceec9ee0c9e61fadd8045edf20a160e229712"
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "标题左侧贴图含首行 Knights 和次行 of the Chali。末尾 ce 位于相邻贴图。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\6412ebec005e80b4619f44ae6e2f11ac2e5d40f8803474e47efae80ed14b1967\\14.png",
+        "package_hash": "f085cdc729cc8f6b5958c1ee3f5de2f156359df9a1a338b034dce3bbbc0baee2"
+      }
+    },
+    {
+      "csv_row": 3,
+      "image_id": "ce1ce9a366db8631e2195bbcbcffb4f03d0adb38484fe59802fb141d1138e11f",
+      "region_id": "confirmed-ce1ce9a366db8631-0",
+      "box": [
+        184.32,
+        211.2,
+        254.208,
+        234.24
+      ],
+      "sources": [
+        {
+          "path": "graphics-50.png",
+          "file_sha256": "3f13ff0a2a615029bdd3e140ca11a1d3e92bf835057c62fc6fa19fc6bcb80747",
+          "image_id": "ce1ce9a366db8631e2195bbcbcffb4f03d0adb38484fe59802fb141d1138e11f",
+          "width": 256,
+          "height": 256,
+          "provenance": {
+            "asset": "Graphics/50.dat",
+            "format": "BMP",
+            "size": [
+              256,
+              256
+            ],
+            "sha256": "62db4904f08e933ace7bfbce892d922b49c323b560e1fedb376317b0e1356de6"
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "右下角为地图标签的前半段，和相邻地图贴图上的 Coast 连读。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\6412ebec005e80b4619f44ae6e2f11ac2e5d40f8803474e47efae80ed14b1967\\12.png",
+        "package_hash": "f085cdc729cc8f6b5958c1ee3f5de2f156359df9a1a338b034dce3bbbc0baee2"
+      }
+    },
+    {
+      "csv_row": 4,
+      "image_id": "047040353e03ff2eec55bafda3702788214f473e0be692dc85d2f79456272530",
+      "region_id": "confirmed-047040353e03ff2e-0",
+      "box": [
+        0.0,
+        212.48,
+        47.36,
+        233.728
+      ],
+      "sources": [
+        {
+          "path": "graphics-51.png",
+          "file_sha256": "c7773ee36a0fc402c096a72f7b071aa5884f91fff19d88f90d36b085c94fedb4",
+          "image_id": "047040353e03ff2eec55bafda3702788214f473e0be692dc85d2f79456272530",
+          "width": 256,
+          "height": 256,
+          "provenance": {
+            "asset": "Graphics/51.dat",
+            "format": "BMP",
+            "size": [
+              256,
+              256
+            ],
+            "sha256": "eb2b5969671ae145ef1b0236e8c8b38df5d55e20090d3936a1a4c43fe78a42b3"
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "右下角地图标签的后半段，和相邻地图贴图上的 Crimson 连读。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\6412ebec005e80b4619f44ae6e2f11ac2e5d40f8803474e47efae80ed14b1967\\1.png",
+        "package_hash": "f085cdc729cc8f6b5958c1ee3f5de2f156359df9a1a338b034dce3bbbc0baee2"
+      }
+    },
+    {
+      "csv_row": 5,
+      "image_id": "b3261957ff28be9b3760cc3932a9f1313f3f3cd15ed69473a12505db5a3eb9c0",
+      "region_id": "confirmed-b3261957ff28be9b-0",
+      "box": [
+        127.488,
+        43.776,
+        147.968,
+        62.976
+      ],
+      "sources": [
+        {
+          "path": "graphics-52.png",
+          "file_sha256": "c7c1061f84cb7fa06959c6564f83bb238e18331c92a8710d152263250b6cb728",
+          "image_id": "b3261957ff28be9b3760cc3932a9f1313f3f3cd15ed69473a12505db5a3eb9c0",
+          "width": 256,
+          "height": 256,
+          "provenance": {
+            "asset": "Graphics/52.dat",
+            "format": "BMP",
+            "size": [
+              256,
+              256
+            ],
+            "sha256": "1b0025afe268ab578227afa16ba2362128a2e6fb9cdd42e71dd89a0b45a632f3"
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "中间插画左上角的 ce 是标题右侧片段。其余是开发商商标的分片，原样保留。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\6412ebec005e80b4619f44ae6e2f11ac2e5d40f8803474e47efae80ed14b1967\\11.png",
+        "package_hash": "f085cdc729cc8f6b5958c1ee3f5de2f156359df9a1a338b034dce3bbbc0baee2"
+      }
+    },
+    {
+      "csv_row": 6,
+      "image_id": "4520ae62b13724972ce8db0b74f8b0ce48201893998bb62a544193e9b4acdb9e",
+      "region_id": "confirmed-4520ae62b1372497-0",
+      "box": [
+        2.304,
+        205.312,
+        61.184,
+        227.328
+      ],
+      "sources": [
+        {
+          "path": "graphics-58.png",
+          "file_sha256": "9956c0f3d41e2e272bca5b61756000a68b106165e729168f07fb33b006275316",
+          "image_id": "4520ae62b13724972ce8db0b74f8b0ce48201893998bb62a544193e9b4acdb9e",
+          "width": 256,
+          "height": 256,
+          "provenance": {
+            "asset": "Graphics/58.dat",
+            "format": "BMP",
+            "size": [
+              256,
+              256
+            ],
+            "sha256": "86d470c0695524a1f2c47b3f25d118d8ea10f9fc1b88b58225c78b171090285c"
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "红地毯下方可读到金色手写 The End。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\6412ebec005e80b4619f44ae6e2f11ac2e5d40f8803474e47efae80ed14b1967\\15.png",
+        "package_hash": "f085cdc729cc8f6b5958c1ee3f5de2f156359df9a1a338b034dce3bbbc0baee2"
+      }
+    }
+  ],
+  "scan_hash": "7d548b81a17e9ddbdd796c73cc5ae1c9e2d1ed89d059b137603b1506b010a9e6",
+  "plan_hash": "1745d196caa0cb7841539f857711f81f85c32811ca7b653a920f01a8316f0518",
+  "unresolved_image_ids": [],
+  "scope": "visually_confirmed_subset",
+  "human_approval": false
+}

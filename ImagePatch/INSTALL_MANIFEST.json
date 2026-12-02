@@ -1,0 +1,38 @@
+{
+  "version": "Steam build 4198045",
+  "visual_review": "passed",
+  "preview": "joined-preview.png",
+  "assets": [
+    {
+      "target": "Graphics/51.dat",
+      "original_sha256": "eb2b5969671ae145ef1b0236e8c8b38df5d55e20090d3936a1a4c43fe78a42b3",
+      "image": "verified/images/047040353e03ff2eec55bafda3702788214f473e0be692dc85d2f79456272530.png",
+      "image_sha256": "c20e9daecc6a78954c1f0710fd0d639ba4f91ffa3fbc2352eb5820213cbd62a1"
+    },
+    {
+      "target": "Graphics/17.dat",
+      "original_sha256": "944afac1e5b679815770c323432ceec9ee0c9e61fadd8045edf20a160e229712",
+      "image": "verified/images/1ebd70a8bb4227953d6cf8e2aa61422e1301c1d7d7da57c3f8b149f8707a509d.png",
+      "image_sha256": "71e61f28eb24f788d215e8f20854533fb9c79a89a1c40b97c70e12dfdf0f03e5"
+    },
+    {
+      "target": "Graphics/58.dat",
+      "original_sha256": "86d470c0695524a1f2c47b3f25d118d8ea10f9fc1b88b58225c78b171090285c",
+      "image": "verified/images/4520ae62b13724972ce8db0b74f8b0ce48201893998bb62a544193e9b4acdb9e.png",
+      "image_sha256": "8f8c741a7f7256b6e0dd0b1d4edc4f7ca54a1c9e32014861b22372487bb7df8e"
+    },
+    {
+      "target": "Graphics/50.dat",
+      "original_sha256": "62db4904f08e933ace7bfbce892d922b49c323b560e1fedb376317b0e1356de6",
+      "image": "verified/images/ce1ce9a366db8631e2195bbcbcffb4f03d0adb38484fe59802fb141d1138e11f.png",
+      "image_sha256": "9184458f915e3b75ac931807cded3e7b12915bfe6fb9c1a6e4adca502fa38a9d"
+    },
+    {
+      "target": "Graphics/52.dat",
+      "original_sha256": "1b0025afe268ab578227afa16ba2362128a2e6fb9cdd42e71dd89a0b45a632f3",
+      "image": "title-tail.png",
+      "image_sha256": "03b1c74165235e7ecd8c6426e54c4f6a69922a5523bb70c3c1b834d74c74016e",
+      "note": "Erased the trailing ce only. Joined preview verified following localization of the complete title on Graphics/17.dat."
+    }
+  ]
+}
