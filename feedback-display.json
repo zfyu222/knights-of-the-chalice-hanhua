@@ -1,0 +1,295 @@
+[
+  {
+    "rva": 1487751,
+    "source": "Tiny",
+    "target": "超小型",
+    "kind": "literal"
+  },
+  {
+    "rva": 1487766,
+    "source": "Small",
+    "target": "小型",
+    "kind": "literal"
+  },
+  {
+    "rva": 1487781,
+    "source": "Medium",
+    "target": "中型",
+    "kind": "literal"
+  },
+  {
+    "rva": 1487796,
+    "source": "Large",
+    "target": "大型",
+    "kind": "literal"
+  },
+  {
+    "rva": 1487811,
+    "source": "Huge",
+    "target": "超大型",
+    "kind": "literal"
+  },
+  {
+    "rva": 1487826,
+    "source": "Gargan.",
+    "target": "巨型",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504016,
+    "source": "IMPROVED BULL RUSH",
+    "target": "精通冲撞",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504130,
+    "source": "IMPROVED INITIATIVE",
+    "target": "精通先攻",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504206,
+    "source": "IMPROVED UNARMED STRIKE",
+    "target": "精通徒手击打",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504244,
+    "source": "GREAT FORTITUDE",
+    "target": "强韧",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504282,
+    "source": "IRON WILL",
+    "target": "钢铁意志",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504320,
+    "source": "LIGHTNING REFLEXES",
+    "target": "反射闪避",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504358,
+    "source": "BLINDFIGHT",
+    "target": "盲战",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504396,
+    "source": "QUICK DRAW",
+    "target": "快速拔武器",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504434,
+    "source": "TOUGHNESS",
+    "target": "健壮",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504548,
+    "source": "DODGE",
+    "target": "闪避",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504586,
+    "source": "COMBAT REFLEXES",
+    "target": "战斗反射",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504624,
+    "source": "CLEAVE",
+    "target": "顺势斩",
+    "kind": "literal"
+  },
+  {
+    "rva": 1504928,
+    "source": "POINT BLANK SHOT",
+    "target": "近程射击",
+    "kind": "literal"
+  },
+  {
+    "rva": 1505042,
+    "source": "RAPID RELOAD (LIGHT CROSSBOW)",
+    "target": "快速装填（轻弩）",
+    "kind": "literal"
+  },
+  {
+    "rva": 1505080,
+    "source": "RAPID RELOAD (HEAVY CROSSBOW)",
+    "target": "快速装填（重弩）",
+    "kind": "literal"
+  },
+  {
+    "rva": 1505992,
+    "source": "EXOTIC PROF. (BASTARD SWORD)",
+    "target": "异种武器熟练（阔剑）",
+    "kind": "literal"
+  },
+  {
+    "rva": 1506030,
+    "source": "EXOTIC PROF. (DWARVEN WARAXE)",
+    "target": "异种武器熟练（矮人战斧）",
+    "kind": "literal"
+  },
+  {
+    "rva": 1507360,
+    "source": "WEAPON FOCUS (LONGSWORD)",
+    "target": "武器专攻（长剑）",
+    "kind": "literal"
+  },
+  {
+    "rva": 1516214,
+    "source": "FORGE WEAPON AND ARMOR",
+    "target": "锻造武器与护甲",
+    "kind": "literal"
+  },
+  {
+    "rva": 1516290,
+    "source": "WEAPON FINESSE",
+    "target": "武器娴熟",
+    "kind": "literal"
+  },
+  {
+    "rva": 1517160,
+    "source": "As the bastard son of a lord, %s has been taught how to use weapons but refused life as a nobleman. He became a mercenary and later joined a knighthood order.",
+    "target": "%s是领主的私生子，自幼接受武器训练，却不愿过贵族生活。他当过佣兵，后来加入了一个骑士团。",
+    "kind": "name_template"
+  },
+  {
+    "rva": 1581068,
+    "source": "  Launch New Game: Please try  ",
+    "target": "  开始新游戏：  ",
+    "kind": "literal"
+  },
+  {
+    "rva": 1581100,
+    "source": "  playing the Free Demo first  ",
+    "target": "  如果还没试过，  ",
+    "kind": "literal"
+  },
+  {
+    "rva": 1581132,
+    "source": "  if you haven't yet done so.  ",
+    "target": "  建议先玩免费试玩版。  ",
+    "kind": "literal"
+  },
+  {
+    "rva": 1581164,
+    "source": "  The demo / tutorial is a     ",
+    "target": "  试玩教程有一段  ",
+    "kind": "literal"
+  },
+  {
+    "rva": 1581196,
+    "source": "  unique adventure.            ",
+    "target": "  独立的冒险。  ",
+    "kind": "literal"
+  },
+  {
+    "rva": 1581932,
+    "source": "Pick Alignment",
+    "target": "选择阵营",
+    "kind": "literal"
+  },
+  {
+    "rva": 1582376,
+    "source": "Good Choices:",
+    "target": "推荐专长：",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610088,
+    "source": "Drag and drop names",
+    "target": "拖动角色名",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610108,
+    "source": "to order your party",
+    "target": "调整队伍顺序",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610128,
+    "source": "Leader          -",
+    "target": "队长            -",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610148,
+    "source": "Character 2     -",
+    "target": "队员二          -",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610168,
+    "source": "Character 3     -",
+    "target": "队员三          -",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610188,
+    "source": "Character 4     -",
+    "target": "队员四          -",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610208,
+    "source": "Drag to Reorder",
+    "target": "拖动重新排序",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610224,
+    "source": "Game mode",
+    "target": "游戏模式",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610236,
+    "source": "Normal",
+    "target": "普通",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610244,
+    "source": "Ironman",
+    "target": "铁人",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610252,
+    "source": "Game Modes",
+    "target": "游戏模式",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610264,
+    "source": "Colour choices",
+    "target": "队伍配色",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610280,
+    "source": "Ok",
+    "target": "确定",
+    "kind": "literal"
+  },
+  {
+    "rva": 1610284,
+    "source": "Start Adventuring",
+    "target": "开始冒险",
+    "kind": "literal"
+  },
+  {
+    "source": "Wood Shortbow",
+    "target": "木制短弓",
+    "kind": "display_value"
+  }
+]

@@ -8,6 +8,7 @@
 #include <cwchar>
 #include <string>
 #include <unordered_map>
+#include <vector>
 #include "MinHook.h"
 #include "forward_metadata.hpp"
 
@@ -22,6 +23,10 @@ struct Half {
 };
 struct Character { unsigned index; bool ready; };
 struct Scale { float x, y; };
+struct NameTemplate {
+    std::string prefix, suffix, replacement;
+    size_t nameOffset;
+};
 static Half half{};
 static Character character{};
 static void *glyphOriginal, *spriteOriginal, *paragraphOriginal, *labelOriginal, *messageOriginal, *tooltipOriginal, *paragraphSpriteOriginal;
@@ -34,6 +39,8 @@ static std::unordered_map<std::string, std::string> displayText;
 static std::unordered_map<std::string, std::string> helpCaptions;
 static std::unordered_map<std::string, std::string> helpKeys;
 static std::unordered_map<std::string, std::string> localizedParagraphs;
+static std::vector<NameTemplate> nameTemplates;
+static std::unordered_map<std::string, std::string> localizedBiographies;
 static IDirect3DDevice9* atlasDevice;
 static IDirect3DTexture9* atlas;
 static INIT_ONCE setup = INIT_ONCE_STATIC_INIT;
@@ -97,6 +104,15 @@ static bool loadLookup(HANDLE file) {
             helpKeys.emplace(target, source);
             continue;
         }
+        if (fields[0] == UINT32_MAX - 1) {
+            const size_t sourceName = source.find("%s"), targetName = target.find("%s");
+            if (sourceName == std::string::npos || targetName == std::string::npos ||
+                source.find("%s", sourceName + 2) != std::string::npos ||
+                target.find("%s", targetName + 2) != std::string::npos) return false;
+            nameTemplates.push_back({source.substr(0, sourceName), source.substr(sourceName + 2),
+                                     std::move(target), targetName});
+            continue;
+        }
         if (fields[0] && !nativeLabels.emplace(fields[0], std::make_pair(source, target)).second) return false;
         auto pair = displayText.emplace(source, target);
         if (!pair.second && pair.first->second != target) pair.first->second.clear();
@@ -121,6 +137,24 @@ static const char* translated(const char* source, size_t maxLength) {
 
 static bool isLead(unsigned byte) { return byte >= 0x80 && byte < 0xc0 && byte != 0xa3; }
 static bool isTrail(unsigned byte) { return byte >= 0xc0 && byte <= 0xff; }
+
+static const char* localizeBiography(const char* source) {
+    if (!source || !*source || nameTemplates.empty()) return source;
+    const auto known = localizedBiographies.find(source);
+    if (known != localizedBiographies.end()) return known->second.c_str();
+    if (localizedBiographies.size() >= 1024) return source;
+    const size_t length = strlen(source);
+    for (const auto& pattern : nameTemplates) {
+        const size_t fixedLength = pattern.prefix.size() + pattern.suffix.size();
+        if (length <= fixedLength || length - fixedLength > 31 ||
+            memcmp(source, pattern.prefix.data(), pattern.prefix.size()) ||
+            memcmp(source + length - pattern.suffix.size(), pattern.suffix.data(), pattern.suffix.size())) continue;
+        std::string result = pattern.replacement;
+        result.replace(pattern.nameOffset, 2, source + pattern.prefix.size(), length - fixedLength);
+        return localizedBiographies.emplace(source, std::move(result)).first->second.c_str();
+    }
+    return source;
+}
 
 static const char* localizeLinks(const char* source) {
     if (!source || helpCaptions.empty() || !strchr(source, '@')) return source;
@@ -156,7 +190,7 @@ static const char* localizeLinks(const char* source) {
 }
 
 extern "C" void __cdecl translateParagraph(Frame* frame) {
-    const auto source = translated(reinterpret_cast<const char*>(frame->args[0]), 10000);
+    const auto source = localizeBiography(translated(reinterpret_cast<const char*>(frame->args[0]), 10000));
     frame->args[0] = reinterpret_cast<unsigned>(frame->args[7] == 1 ? localizeLinks(source) : source);
 }
 

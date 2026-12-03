@@ -17,6 +17,10 @@ TRAILS = range(0xC0, 0x100)
 CELL = 32
 LINK = re.compile(r'@[^@\r\n]{1,100}@')
 ALLOWED_CONTROL = '\t\n\r'
+# This supplemental label was already independently reviewed in the main corpus.
+# Keep the main translation for its shared display address.
+MAIN_NATIVE_OVERLAP = 'KOTC.exe#literal=0x181540'
+NAME_TEMPLATE = 0xFFFFFFFE
 
 
 def game_literal(char):
@@ -208,7 +212,9 @@ def build(game, source, translated, mapping, output, font, help_translated=None)
     if manifest['source_sha256'] != sha(source) or len(originals) != len(translations) or len(records) != len(originals):
         raise ValueError('Source, occurrence mapping and translations do not align')
     captions, labels = supplemental_captions(help_translated)
-    codes = make_codes([*translations, *(item[2] for item in captions.values()), *(item[2] for item in labels)])
+    feedback = json.loads((PROJECT / 'feedback-display.json').read_text(encoding='utf-8'))
+    codes = make_codes([*translations, *(item[2] for item in captions.values()),
+                        *(item[2] for item in labels), *(row['target'] for row in feedback)])
     resources = defaultdict(list)
     for n, (record, original, target) in enumerate(zip(records, originals, translations, strict=True), 1):
         if record['ordinal'] != n or record['source_sha256'] != text_sha(original):
@@ -223,6 +229,7 @@ def build(game, source, translated, mapping, output, font, help_translated=None)
     if resources.keys() - manifest['files'].keys():
         raise ValueError('Occurrence refers to an unmapped source file')
     staged_scripts, runtime_rows = {}, []
+    native_sources = {}
     localized_links = []
     for name, reference in manifest['files'].items():
         rows = resources.get(name, [])
@@ -237,21 +244,43 @@ def build(game, source, translated, mapping, output, font, help_translated=None)
             if not name.endswith('.mls') and encoded != raw:
                 runtime_rows.append({'resource': record['resource'], 'rva': record.get('rva'),
                                      'source_hex': raw.hex(), 'target_hex': encoded.hex()})
+            if name == 'KOTC.exe' and record.get('rva'):
+                native_sources[record['rva']] = (record['resource'], raw)
         if name.endswith('.mls'):
             updates = [(record, encoded) for record, original, encoded in rows if encoded != original.encode('cp1252')]
             if updates:
                 staged_scripts[name] = rewrite_script(data, updates)
         elif name == 'KOTC.exe':
+            exe = data
             localized_links = help_link_labels(data, records, originals, translations, codes, captions)
             for record, original, target in labels:
                 raw = original.encode('cp1252')
                 offset = pe_offset_for_rva(data, record['rva'], len(raw) + 1)
                 if offset != record['file_offset'] or data[offset:offset + len(raw) + 1] != raw + b'\0':
                     raise ValueError(f'Supplemental native label differs: {record["resource"]}')
+                if record['rva'] in native_sources:
+                    if (record['resource'] == MAIN_NATIVE_OVERLAP
+                            and native_sources[record['rva']] == (MAIN_NATIVE_OVERLAP, raw)):
+                        continue
+                    raise ValueError(f'Unresolved supplemental native label overlap: {record["resource"]}')
                 if target != original:
                     runtime_rows.append({'resource': record['resource'], 'rva': record['rva'],
                                          'source_hex': raw.hex(), 'target_hex': encode(target, codes).hex()})
 
+    native_addresses = {row['rva'] for row in runtime_rows if row['rva']}
+    for row in feedback:
+        raw = row['source'].encode('cp1252')
+        rva = row.get('rva', 0)
+        kind = row['kind']
+        if rva:
+            offset = pe_offset_for_rva(exe, rva, len(raw) + 1)
+            if exe[offset:offset + len(raw) + 1] != raw + b'\0' or rva in native_addresses:
+                raise ValueError(f'Feedback text has a changed or occupied RVA: {rva:#x}')
+            native_addresses.add(rva)
+        target = encode(row['target'], codes)
+        runtime_rows.append({'resource': f'feedback-display:{rva:#x}:{kind}',
+                             'rva': NAME_TEMPLATE if kind == 'name_template' else rva,
+                             'source_hex': raw.hex(), 'target_hex': target.hex()})
     unified = unify_descriptions(runtime_rows)
     output.mkdir(parents=True)
     for name, data in staged_scripts.items():
@@ -261,14 +290,7 @@ def build(game, source, translated, mapping, output, font, help_translated=None)
     resources_dir = output / 'KOTCChinese'
     resources_dir.mkdir()
     write_atlas(resources_dir / 'glyphs.png', codes, font)
-    with (resources_dir / 'display_lookup.bin').open('wb') as table:
-        table.write(pack('<4sII', b'KTL1', len(codes), len(runtime_rows) + len(localized_links)))
-        for row in (*runtime_rows, *localized_links):
-            raw = bytes.fromhex(row['source_hex'])
-            encoded = bytes.fromhex(row['target_hex'])
-            table.write(pack('<III', row['rva'] or 0, len(raw), len(encoded)))
-            table.write(raw)
-            table.write(encoded)
+    write_lookup(resources_dir / 'display_lookup.bin', len(codes), runtime_rows + localized_links)
     (resources_dir / 'display_lookup.json').write_text(json.dumps(runtime_rows + localized_links, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     assets = [{'target': name, 'sha256': sha(output / name), 'original_sha256': manifest['files'][name]['sha256']}
               for name in staged_scripts]
@@ -289,10 +311,41 @@ def build(game, source, translated, mapping, output, font, help_translated=None)
             'translation_sha256': sha(help_translated),
             'help_links': len(supplemental_keys & emitted),
             'help_links_without_translated_caption': sorted(supplemental_keys - emitted),
-            'native_labels': sum(original != target for _, original, target in labels),
+            'native_labels': sum(original != target and record['rva'] not in native_sources
+                                 for record, original, target in labels),
         }
     (output / 'build_report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     return report
+
+
+def write_lookup(path, glyph_count, rows):
+    """Enforce the same table limits and uniqueness rules as the native loader."""
+    if glyph_count > 4032 or len(rows) > 20000:
+        raise ValueError('Lookup exceeds renderer capacity')
+    native_addresses, help_keys = set(), set()
+    with path.open('wb') as table:
+        table.write(pack('<4sII', b'KTL1', glyph_count, len(rows)))
+        for row in rows:
+            address = row['rva'] or 0
+            source = bytes.fromhex(row['source_hex'])
+            target = bytes.fromhex(row['target_hex'])
+            if not (0 < len(source) <= 10000 and 0 < len(target) <= 20000) or b'\0' in source or b'\0' in target:
+                raise ValueError(f'Invalid lookup text: {row["resource"]}')
+            if address == NAME_TEMPLATE:
+                if any(value.count(b'%s') != 1 for value in (source, target)):
+                    raise ValueError('Name templates must preserve one %s placeholder')
+            elif address == 0xFFFFFFFF:
+                if source in help_keys or any(not (s.startswith(b'@') and s.endswith(b'@'))
+                                              for s in (source, target)):
+                    raise ValueError(f'Invalid or duplicate help key: {source!r}')
+                help_keys.add(source)
+            elif address:
+                if address in native_addresses:
+                    raise ValueError(f'Duplicate native lookup address: {address:#x}')
+                native_addresses.add(address)
+            table.write(pack('<III', address, len(source), len(target)))
+            table.write(source)
+            table.write(target)
 
 
 if __name__ == '__main__':
